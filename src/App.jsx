@@ -1,6 +1,9 @@
 import React from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+
+// Contexts
 import { ThemeProvider } from './contexts/ThemeContext';
-import {LanguageProvider } from './contexts/LanguageContext';
+import { LanguageProvider } from './contexts/LanguageContext';
 import { ToastProvider } from './contexts/ToastContext';
 import { AdminPanelProvider } from './contexts/AdminPanelContext';
 import { EventosProvider } from './contexts/EventosContext';
@@ -8,7 +11,8 @@ import { NewsletterProvider } from './contexts/NewsletterContext';
 
 import './style.css';
 
-import Header from './components/Header/Header';
+
+// Componentes da Página Principal
 import Hero from './components/Hero/Hero';
 import About from './components/SobreNos/SobreNos';
 import Graficos from './components/Graficos/Graficos';
@@ -18,10 +22,12 @@ import Eventos from './components/Eventos/Eventos';
 import Noticias from './components/Noticias/Noticias';
 import Localizacao from './components/Localizacao/Localizacao';
 import Admin from './components/Admin/Admin';
-import ScrollToTopButton from './components/btnToTop/btnToTop'
-import Footer from './components/Footer/Footer';
 
+import Login from './Pages/Login/Login';
+import Register from './Pages/Register/Register';
 
+import MainLayout from './Layouts/MainLayout';
+import AutenticationLayout from './Layouts/AutenticationLayout';
 
 function App() {
   return (
@@ -31,22 +37,34 @@ function App() {
           <AdminPanelProvider>
             <EventosProvider>
               <NewsletterProvider>
-              <div className="app-container">
-                <Header />
-                <main>
-                  <Hero />
-                  <About />
-                  <Graficos />
-                  <Partners />
-                  <Services />
-                  <Eventos />
-                  <Noticias />
-                  <Localizacao />
-                  <Admin />
-                </main>
-                <Footer />
-                <ScrollToTopButton />
-              </div>
+                <BrowserRouter>
+                  <div className="app-container">
+                    <main>
+                      <Routes>
+                        <Route element={<MainLayout />}>
+                <Route path="/" element={
+                  <>
+                    <Hero />
+                    <About />
+                    <Graficos />
+                    <Partners />
+                    <Services />
+                    <Eventos />
+                    <Noticias />
+                    <Localizacao />
+                    <Admin />
+                  </>
+                } />
+              </Route>
+
+              <Route element={<AutenticationLayout />}>
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+              </Route>
+                      </Routes>
+                    </main>
+                  </div>
+                </BrowserRouter>
               </NewsletterProvider>
             </EventosProvider>
           </AdminPanelProvider>

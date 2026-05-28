@@ -1,5 +1,6 @@
 // src/components/Header/Header.jsx
 import React, { useState, useContext, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { ThemeContext } from '../../contexts/ThemeContext';
 import { LanguageContext } from '../../contexts/LanguageContext';
 import { useClickOutside } from '../../hooks/useClickOutside';
@@ -14,12 +15,15 @@ export default function Header() {
   
   // Estado para controlar o dropdown de idiomas
   const [isLangDropdownOpen, setIsLangDropdownOpen] = useState(false);
+  const [isAuthDropdownOpen, setIsAuthDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
+  const authDropdownRef = useRef(null);
 
   const sunIcon = "☀️";
   const moonIcon = "🌙";
 
   useClickOutside(dropdownRef, () => setIsLangDropdownOpen(false));
+  useClickOutside(authDropdownRef, () => setIsAuthDropdownOpen(false));
   useClickOutside(navRef, () => setIsMenuActive(false));
 
   const handleToggleMenu = () => {
@@ -60,9 +64,10 @@ export default function Header() {
             </p>
           </div>
         </div>
-        <span className="header-text">
+          <span className="header-text">
           <strong>{t('header_title', 'Centro Académico Clínico dos Açores')}</strong>
         </span>
+        
 
         <nav className={`nav-links ${isMenuActive ? 'active' : ''}`} id="nav-links" ref={navRef}>          <ul>
             <li><a href="#sobre" onClick={handleLinkClick}>{t('nav_sobre', 'Sobre nós')}</a></li>
@@ -74,6 +79,30 @@ export default function Header() {
               <a className="contacts" href="#contactos" onClick={handleLinkClick}>
                 <strong>{t('nav_contactos', 'Contacte-nos')}</strong>
               </a>
+            </li>
+            <li className="lang-dropdown-container" ref={authDropdownRef}>
+              <div 
+                className="lang-dropdown-selected" 
+                onClick={() => setIsAuthDropdownOpen(!isAuthDropdownOpen)}
+              >
+                <span>👤 {t('nav_conta', 'Conta')}</span> 
+              </div>
+              
+              <ul 
+                className="lang-dropdown-options" 
+                style={{ display: isAuthDropdownOpen ? 'block' : 'none' }}
+              >
+                <li onClick={() => { setIsAuthDropdownOpen(false); handleLinkClick(); }}>
+                  <Link to="/login">
+                    {t('nav_login', 'Login')}
+                  </Link>
+                </li>
+                <li onClick={() => { setIsAuthDropdownOpen(false); handleLinkClick(); }}>
+                  <Link to="/register">
+                    {t('nav_registo', 'Registo')}
+                  </Link>
+                </li>
+              </ul>
             </li>
             
             {/* DROPDOWN DE IDIOMAS */}

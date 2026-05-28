@@ -17,6 +17,8 @@ html {
     --white: #ffffff;
     --grey: #3B3B3B;
     --font-main: 'Montserrat', sans-serif;
+    --bg-autentication: #ffffff
+;
 }
 
 /*
@@ -915,6 +917,7 @@ html[data-theme="dark"] .lang-dropdown-options {
     background-color: var(--primary-color);
     color: var(--white);
     padding: 60px 0 20px;
+    
 }
 
 .footer-flex {
@@ -922,6 +925,18 @@ html[data-theme="dark"] .lang-dropdown-options {
     gap: 40px;
     justify-content: space-between;
     margin-bottom: 40px;
+}
+.autentication-footer-flex {
+    display: flex;
+    justify-content: center;
+    gap: 150px;
+    margin-bottom: 40px;
+    flex-wrap: wrap
+}
+
+.autentication-footer-col {
+    flex: 0 1 250px;
+    text-align: left
 }
 
 .footer-col {
@@ -1118,6 +1133,7 @@ html[data-theme="dark"] {
     --bg-color: #08192B;
     --text-color: #cdd5e0;
     --grey: #9ab;
+    --bg-autentication: #0B2545;
 }
 
 html[data-theme="dark"] .header {
